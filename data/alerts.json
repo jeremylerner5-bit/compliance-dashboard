@@ -1,0 +1,102 @@
+[
+  {
+    "id": "mkd98a2rz56e02gjnl",
+    "date": "2026-01-08",
+    "location": "Liberty Main Pharmacy",
+    "system": "Epic",
+    "bypass_percent": 9.23,
+    "threshold": 5,
+    "acknowledged": false,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2ror7yj9cgfv",
+    "date": "2026-01-10",
+    "location": "ED Pharmacy",
+    "system": "Epic",
+    "bypass_percent": 20,
+    "threshold": 5,
+    "acknowledged": false,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rf58wfyv5s3p",
+    "date": "2026-01-11",
+    "location": "ED Pharmacy",
+    "system": "Epic",
+    "bypass_percent": 18.18,
+    "threshold": 5,
+    "acknowledged": false,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rm6itc48mlgl",
+    "date": "2026-01-07",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "bypass_percent": 100,
+    "threshold": 5,
+    "acknowledged": false,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2r27f3aef3oel",
+    "date": "2026-01-08",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "bypass_percent": 100,
+    "threshold": 5,
+    "acknowledged": false,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rxx7krusz3y",
+    "date": "2026-01-09",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "bypass_percent": 100,
+    "threshold": 5,
+    "acknowledged": false,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rwhnepxqy1ci",
+    "date": "2026-01-10",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "bypass_percent": 100,
+    "threshold": 5,
+    "acknowledged": false,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rs91hbwmmrqn",
+    "date": "2026-01-11",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "bypass_percent": 100,
+    "threshold": 5,
+    "acknowledged": false,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2ryfaz8dh334j",
+    "date": "2026-01-12",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "bypass_percent": 100,
+    "threshold": 5,
+    "acknowledged": false,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rwm9j1ryvc5",
+    "date": "2026-01-13",
+    "location": "Main Pharmacy",
+    "system": "Epic",
+    "bypass_percent": 100,
+    "threshold": 5,
+    "acknowledged": false,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  }
+]

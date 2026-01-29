@@ -1,0 +1,506 @@
+[
+  {
+    "id": "mkd9899bh1dmqc4w6lg",
+    "date": "2025-12-01",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1241,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bp4781rcg4d",
+    "date": "2025-12-02",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1321,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899by1ot9ppw89d",
+    "date": "2025-12-03",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1308,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899btsr9smqi0xi",
+    "date": "2025-12-04",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1333,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899b1zbf30md0w5",
+    "date": "2025-12-05",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1272,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899b6ocjpp1r4mc",
+    "date": "2025-12-06",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1272,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899b36d70lf0euz",
+    "date": "2025-12-07",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1214,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bekuu9ryax25",
+    "date": "2025-12-08",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1347,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bjxo08c7ihz",
+    "date": "2025-12-09",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1265,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899boqlgnwm7mai",
+    "date": "2025-12-10",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1445,
+    "bypassed_doses": 6,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899b91oexha1xf9",
+    "date": "2025-12-11",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1366,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899brqhok0pzf89",
+    "date": "2025-12-12",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1373,
+    "bypassed_doses": 6,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bdu5rjzpsbo",
+    "date": "2025-12-13",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1228,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bjc1eutu8x3q",
+    "date": "2025-12-14",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1085,
+    "bypassed_doses": 4,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bhyl997holer",
+    "date": "2025-12-15",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1237,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899btbfidt1aa4a",
+    "date": "2025-12-16",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1222,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bqxhx5l3wnb",
+    "date": "2025-12-17",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1332,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bmottcbr5pnr",
+    "date": "2025-12-18",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1309,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bkosfzp572q8",
+    "date": "2025-12-19",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1314,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bos3gaxrmlm",
+    "date": "2025-12-20",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1162,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899b24r4fdf72nx",
+    "date": "2025-12-21",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1122,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899baysrofsurhm",
+    "date": "2025-12-22",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1232,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bcf7bb64s87",
+    "date": "2025-12-23",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1219,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899b134o7lrq7v0g",
+    "date": "2025-12-24",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1171,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bzvvlase889j",
+    "date": "2025-12-25",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1150,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899b7hdnpxcxrzp",
+    "date": "2025-12-26",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1165,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bcdu60aimqjk",
+    "date": "2025-12-27",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1083,
+    "bypassed_doses": 4,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bddxjhq51q46",
+    "date": "2025-12-28",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1044,
+    "bypassed_doses": 4,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899blk9g7ijc0m",
+    "date": "2025-12-29",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1093,
+    "bypassed_doses": 4,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bxi6pcj182h9",
+    "date": "2025-12-30",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1170,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd9899bkfv87uvp1f",
+    "date": "2025-12-31",
+    "location": "Main Pharmacy",
+    "system": "DoseEdge",
+    "total_doses": 1183,
+    "bypassed_doses": 5,
+    "created_at": "2026-01-14T00:00:18.911Z"
+  },
+  {
+    "id": "mkd98a2ru88gqj49e7",
+    "date": "2026-01-07",
+    "location": "Liberty Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 52,
+    "bypassed_doses": 1,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rdffqj8wojq",
+    "date": "2026-01-07",
+    "location": "Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 1769,
+    "bypassed_doses": 47,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rvu652of9g1",
+    "date": "2026-01-07",
+    "location": "ED Pharmacy",
+    "system": "Epic",
+    "total_doses": 7,
+    "bypassed_doses": 0,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rcza20ewocg",
+    "date": "2026-01-08",
+    "location": "Liberty Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 65,
+    "bypassed_doses": 6,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rab1dxxp4cag",
+    "date": "2026-01-08",
+    "location": "Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 1846,
+    "bypassed_doses": 30,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rsrvs2qx8mum",
+    "date": "2026-01-08",
+    "location": "ED Pharmacy",
+    "system": "Epic",
+    "total_doses": 5,
+    "bypassed_doses": 0,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2r0l8mqxr4y5nd",
+    "date": "2026-01-09",
+    "location": "Liberty Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 49,
+    "bypassed_doses": 1,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rtnky4vde84j",
+    "date": "2026-01-09",
+    "location": "Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 1827,
+    "bypassed_doses": 53,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2r415ibyxovvq",
+    "date": "2026-01-09",
+    "location": "ED Pharmacy",
+    "system": "Epic",
+    "total_doses": 7,
+    "bypassed_doses": 0,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2ruzwf5ofcl1",
+    "date": "2026-01-10",
+    "location": "Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 1721,
+    "bypassed_doses": 67,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rdzl4mv7qa7c",
+    "date": "2026-01-10",
+    "location": "ED Pharmacy",
+    "system": "Epic",
+    "total_doses": 5,
+    "bypassed_doses": 1,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rzf0nrfwhvi",
+    "date": "2026-01-10",
+    "location": "Liberty Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 64,
+    "bypassed_doses": 3,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rj76t3013nu",
+    "date": "2026-01-11",
+    "location": "Liberty Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 64,
+    "bypassed_doses": 0,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rtaqo9spoqor",
+    "date": "2026-01-11",
+    "location": "ED Pharmacy",
+    "system": "Epic",
+    "total_doses": 11,
+    "bypassed_doses": 2,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rj7jrwb3u04a",
+    "date": "2026-01-11",
+    "location": "Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 1705,
+    "bypassed_doses": 21,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rks2vdlfreoq",
+    "date": "2026-01-12",
+    "location": "Liberty Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 54,
+    "bypassed_doses": 0,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2ruwzf8az6wde",
+    "date": "2026-01-12",
+    "location": "ED Pharmacy",
+    "system": "Epic",
+    "total_doses": 8,
+    "bypassed_doses": 0,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2r6h2y6k6ffrg",
+    "date": "2026-01-12",
+    "location": "Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 1838,
+    "bypassed_doses": 55,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2r4v2rvsrlpb",
+    "date": "2026-01-07",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "total_doses": 2,
+    "bypassed_doses": 2,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rfe6ktucw3wg",
+    "date": "2026-01-08",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "total_doses": 2,
+    "bypassed_doses": 2,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rikdzzebokjh",
+    "date": "2026-01-09",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "total_doses": 2,
+    "bypassed_doses": 2,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rulh7oibxusg",
+    "date": "2026-01-10",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "total_doses": 1,
+    "bypassed_doses": 1,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rcjbw049p7w",
+    "date": "2026-01-11",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "total_doses": 2,
+    "bypassed_doses": 2,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rqah0iphll",
+    "date": "2026-01-12",
+    "location": "CCM LOGISTICS",
+    "system": "Epic",
+    "total_doses": 2,
+    "bypassed_doses": 2,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  },
+  {
+    "id": "mkd98a2rw3z6novigj",
+    "date": "2026-01-13",
+    "location": "Main Pharmacy",
+    "system": "Epic",
+    "total_doses": 1,
+    "bypassed_doses": 1,
+    "created_at": "2026-01-14T00:00:19.971Z"
+  }
+]

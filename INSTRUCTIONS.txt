@@ -1,0 +1,137 @@
+================================================================================
+    MEDICATION SCANNING COMPLIANCE DASHBOARD - INSTRUCTIONS
+================================================================================
+
+FIRST TIME SETUP:
+-----------------
+1. Install Node.js (if not already installed):
+   - Go to: https://nodejs.org
+   - Download the LTS (Long Term Support) version
+   - Run the installer (accept all defaults)
+   - Restart your computer after installation
+
+2. Start the Dashboard:
+   - Double-click "START_DASHBOARD.bat" in this folder
+   - Wait for it to say "Dashboard is running at: http://localhost:3000"
+   - Open your web browser
+   - Go to: http://localhost:3000
+
+
+HOW TO USE THE DASHBOARD:
+-------------------------
+
+UPLOADING DATA FROM DOSEEDGE:
+
+Step 1 - Export Total Doses Report:
+   a. Log into DoseEdge
+   b. Go to Management Reports
+   c. Run "Dose Order Prep Statistics by Date (Cinci v14)"
+   d. Select your date range and locations
+   e. Export to Excel
+
+Step 2 - Export Bypass Report:
+   a. Run "Bypass Prep Statistics" report
+   b. Select the same date range
+   c. Export to Excel
+
+Step 3 - Upload to Dashboard:
+   a. Go to the "Upload Data" tab
+   b. Upload your Total Doses Excel file
+   c. Upload your Bypass Excel file
+   d. Click "Upload & Process"
+
+The dashboard will automatically:
+   - Parse both files
+   - Match data by date and location
+   - Calculate compliance percentages
+   - Store the data
+   - Generate alerts if bypass % exceeds threshold
+
+
+MANUAL DATA ENTRY:
+------------------
+If you prefer, you can manually enter data:
+   1. Go to "Upload Data" tab
+   2. Scroll to "Or Enter Data Manually"
+   3. Fill in: Date, Location, Total Doses, Bypassed Doses
+   4. Click "Add Entry"
+
+
+UNDERSTANDING THE DASHBOARD:
+----------------------------
+- TOTAL DOSES: All medications prepared
+- SCANNED DOSES: Medications properly scanned (Total - Bypassed)
+- BYPASSED DOSES: Medications prepared without scanning
+- SCANNED %: Compliance rate (higher is better, goal: 95%+)
+- BYPASS %: Non-compliance rate (lower is better, goal: <5%)
+
+
+SETTING ALERT THRESHOLD:
+------------------------
+1. Go to "Settings" tab
+2. Set your "Bypass Threshold %" (default is 5%)
+3. Click "Save Settings"
+
+When bypass % exceeds this threshold, you'll see:
+   - Red alert banner at top of dashboard
+   - Entry in the Alerts tab
+
+
+EXPORTING DATA:
+---------------
+Click "Export CSV" on the Dashboard tab to download all data.
+
+
+TROUBLESHOOTING:
+----------------
+Problem: Dashboard won't start
+Solution: Make sure Node.js is installed, restart computer
+
+Problem: "Cannot find module" error
+Solution: Delete the "node_modules" folder and run START_DASHBOARD.bat again
+
+Problem: Excel file won't upload
+Solution: Make sure your file is .xlsx, .xls, or .csv format
+
+Problem: Data not matching between files
+Solution: Ensure Date and Location columns exist in both Excel files
+
+
+EXPECTED EXCEL COLUMN NAMES:
+----------------------------
+The system looks for columns named (case-insensitive):
+
+For Total Doses file:
+   - Date (or: Prep Date, Report Date)
+   - Location (or: Pharmacy, Facility, Site)
+   - Total (or: Doses, Count, Total Doses, Dose Count)
+
+For Bypass file:
+   - Date (or: Prep Date, Report Date)
+   - Location (or: Pharmacy, Facility, Site)
+   - Bypass (or: Bypassed, Bypass Count)
+
+
+DATA STORAGE:
+-------------
+All your data is stored in: data/compliance.db
+This is a local database file - your data stays on your computer.
+
+
+ADDING OTHER SYSTEMS (FUTURE):
+------------------------------
+The dashboard supports multiple systems:
+   - DoseEdge (current)
+   - Pyxis (ready for data)
+   - Epic (ready for data)
+   - BD Logistics (ready for data)
+
+When you have data from other systems, select the appropriate
+system from the dropdown when uploading or entering data manually.
+
+
+CONTACT:
+--------
+For questions about this dashboard, contact your pharmacy informatics team.
+
+================================================================================

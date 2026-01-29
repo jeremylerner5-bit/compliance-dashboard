@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medication Scanning Compliance Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f6fa;
+            color: #2d3436;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0984e3 0%, #6c5ce7 100%);
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .header h1 { font-size: 22px; font-weight: 600; }
+        .header-subtitle { opacity: 0.9; font-size: 14px; margin-top: 4px; }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 2px solid #e0e0e0;
+            padding: 0 20px;
+        }
+
+        .nav-tab {
+            padding: 14px 24px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            color: #636e72;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .nav-tab:hover { color: #0984e3; }
+        .nav-tab.active { color: #0984e3; border-bottom-color: #0984e3; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-title { font-size: 16px; font-weight: 600; color: #2d3436; }
+        .card-subtitle { font-size: 12px; color: #888; }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 800px) {
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .stat-label { font-size: 11px; color: #636e72; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-value { font-size: 28px; font-weight: 700; margin: 6px 0 4px; }
+        .stat-sub { font-size: 12px; color: #888; }
+
+        .stat-good { color: #00b894; }
+        .stat-warning { color: #f39c12; }
+        .stat-bad { color: #d63031; }
+
+        .systems-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .system-card {
+            background: white;
+            border-radius: 10px;
+            padding: 16px 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid #ddd;
+            min-width: 140px;
+            flex: 1;
+        }
+
+        .system-card.has-data { border-left-color: #0984e3; }
+        .system-card.no-data { opacity: 0.6; }
+        .system-card.pyxis-dispensing { border-left-color: #fdcb6e; }
+        .system-card.doseedge { border-left-color: #00b894; }
+        .system-card.epic { border-left-color: #0984e3; }
+
+        .system-name { font-size: 11px; font-weight: 600; color: #636e72; text-transform: uppercase; }
+        .system-rate { font-size: 22px; font-weight: 700; margin: 4px 0; }
+        .system-doses { font-size: 10px; color: #888; }
+
+        .chart-container { position: relative; height: 280px; }
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar select, .filter-bar input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+            background: white;
+        }
+
+        .peak-times-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .peak-badge {
+            background: linear-gradient(135deg, #d63031 0%, #e17055 100%);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .peak-badge span { opacity: 0.85; font-weight: 400; margin-left: 6px; }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .upload-box {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-box:hover { border-color: #0984e3; background: #f8f9ff; }
+        .upload-box.has-file { border-color: #00b894; background: #f0fff4; border-style: solid; }
+
+        .upload-icon { font-size: 24px; margin-bottom: 8px; }
+        .upload-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+        .upload-hint { font-size: 11px; color: #888; }
+        .upload-filename { font-size: 12px; color: #00b894; font-weight: 500; margin-top: 8px; }
+
+        .file-input { display: none; }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary { background: #0984e3; color: white; }
+        .btn-primary:hover { background: #0770c2; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th, .data-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #555;
+            font-size: 11px;
+            text-transform: uppercase;
+            position: sticky;
+            top: 0;
+        }
+
+        .data-table tr:hover { background: #f8f9ff; }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .badge-muted { background: #e9ecef; color: #6c757d; }
+
+        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+        .toast {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            margin-bottom: 10px;
+            border-left: 4px solid #00b894;
+            font-size: 14px;
+        }
+        .toast.error { border-left-color: #d63031; }
+
+        .empty-state { text-align: center; padding: 40px 20px; color: #888; }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+        }
+
+        .location-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .location-name { font-size: 13px; font-weight: 500; }
+        .location-stats { text-align: right; font-size: 12px; }
+
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Medication Scanning Compliance</h1>
+        <div class="header-subtitle">Pharmacy Department Dashboard</div>
+    </div>
+
+    <nav class="nav-tabs">
+        <div class="nav-tab active" data-tab="dashboard">Dashboard</div>
+        <div class="nav-tab" data-tab="upload">Upload Data</div>
+        <div class="nav-tab" data-tab="data">Browse Data</div>
+    </nav>
+
+    <div class="container">
+        <!-- Dashboard Tab -->
+        <div class="tab-content active" id="dashboard-tab">
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-label">Total Doses</div>
+                    <div class="stat-value" id="totalDoses">-</div>
+                    <div class="stat-sub" id="daysTracked">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Bypass Rate</div>
+                    <div class="stat-value" id="bypassRate">-</div>
+                    <div class="stat-sub" id="bypassCount">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Compliance Rate</div>
+                    <div class="stat-value stat-good" id="complianceRate">-</div>
+                    <div class="stat-sub">Properly scanned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Threshold</div>
+                    <div class="stat-value" id="threshold">5%</div>
+                    <div class="stat-sub">Alert level</div>
+                </div>
+            </div>
+
+            <div class="systems-row" id="systemCards"></div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Trends & Analysis</div>
+                        <div class="card-subtitle" id="trendSubtitle">Bypass rates over time</div>
+                    </div>
+                </div>
+                <div class="filter-bar" style="margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                    <select id="trendGrouping" onchange="loadTrendData()">
+                        <option value="hourly">By Hour</option>
+                        <option value="daily" selected>By Day</option>
+                        <option value="weekly">By Week</option>
+                        <option value="monthly">By Month</option>
+                    </select>
+                    <select id="trendRange" onchange="loadTrendData()">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                        <option value="all">All Time</option>
+                    </select>
+                    <select id="trendSystem" onchange="loadTrendData()">
+                        <option value="all">All Systems</option>
+                    </select>
+                    <select id="trendLocation" onchange="loadTrendData()">
+                        <option value="all">All Locations</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+                <div id="trendSummary" style="margin-top: 16px; padding: 12px; background: #f8f9fa; border-radius: 8px; display: none;">
+                    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+                        <div><span style="color: #888; font-size: 12px;">Total Doses:</span> <strong id="summaryDoses">-</strong></div>
+                        <div><span style="color: #888; font-size: 12px;">Bypassed:</span> <strong id="summaryBypassed">-</strong></div>
+                        <div><span style="color: #888; font-size: 12px;">Avg Bypass Rate:</span> <strong id="summaryRate">-</strong></div>
+                        <div><span style="color: #888; font-size: 12px;">Peak Time:</span> <strong id="summaryPeak">-</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Tab -->
+        <div class="tab-content" id="upload-tab">
+            <div class="card">
+                <div class="card-title" style="margin-bottom: 20px;">Upload Compliance Reports</div>
+                <div class="upload-grid">
+                    <div class="upload-box" id="doseedgeBox" onclick="triggerUpload('doseedge')">
+                        <div class="upload-icon">💊</div>
+                        <div class="upload-title">DoseEdge</div>
+                        <div class="upload-hint">Total Doses + Bypass Stats</div>
+                        <div class="upload-filename" id="doseedgeFile"></div>
+                    </div>
+                    <input type="file" id="doseedgeInput" class="file-input" accept=".xlsx,.xls,.csv" multiple>
+
+                    <div class="upload-box" id="pyxisBox" onclick="triggerUpload('pyxis')">
+                        <div class="upload-icon">🏥</div>
+                        <div class="upload-title">Pyxis ES</div>
+                        <div class="upload-hint">Override + Activity Reports</div>
+                        <div class="upload-filename" id="pyxisFile"></div>
+                    </div>
+                    <input type="file" id="pyxisInput" class="file-input" accept=".xlsx,.xls,.csv" multiple>
+
+                    <div class="upload-box" id="epicBox" onclick="triggerUpload('epic')">
+                        <div class="upload-icon">📋</div>
+                        <div class="upload-title">Epic</div>
+                        <div class="upload-hint">Dispense Prep / Slicer Dicer</div>
+                        <div class="upload-filename" id="epicFile"></div>
+                    </div>
+                    <input type="file" id="epicInput" class="file-input" accept=".xlsx,.xls,.csv">
+
+                    <div class="upload-box" id="bdlogisticsBox" onclick="triggerUpload('bdlogistics')">
+                        <div class="upload-icon">📦</div>
+                        <div class="upload-title">BD Logistics</div>
+                        <div class="upload-hint">Pick/Restock Verification</div>
+                        <div class="upload-filename" id="bdlogisticsFile"></div>
+                    </div>
+                    <input type="file" id="bdlogisticsInput" class="file-input" accept=".xlsx,.xls,.csv">
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 10px;">
+                    <button class="btn btn-primary" onclick="uploadAll()">Upload Selected Files</button>
+                    <button class="btn" style="background: #dfe6e9;" onclick="clearUploads()">Clear</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" style="margin-bottom: 12px;">Upload Notes</div>
+                <ul style="font-size: 13px; color: #636e72; padding-left: 20px; line-height: 1.8;">
+                    <li><strong>Epic:</strong> Upload "IP Pharmacy Dispense Workload" slicer & dicer export (Pyxis cabinet data is auto-filtered)</li>
+                    <li><strong>DoseEdge:</strong> Upload both "Dose Order Prep Statistics by Date" and "Bypass Prep Statistics" files together</li>
+                    <li><strong>Pyxis ES:</strong> Coming soon - need report format from Pyxis ES Online</li>
+                    <li><strong>BD Logistics:</strong> Coming soon</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Browse Data Tab -->
+        <div class="tab-content" id="data-tab">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Browse Raw Data</div>
+                    <div class="filter-bar">
+                        <select id="dataSystem">
+                            <option value="all">All Systems</option>
+                        </select>
+                        <select id="dataLocation">
+                            <option value="all">All Locations</option>
+                        </select>
+                        <input type="date" id="dataDate" placeholder="Filter by date">
+                        <button class="btn btn-sm" style="background: #dfe6e9;" onclick="clearDataFilters()">Clear</button>
+                        <button class="btn btn-sm" style="background: #dfe6e9;" onclick="exportData()">Export CSV</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>System</th>
+                                <th>Location</th>
+                                <th>Total</th>
+                                <th>Bypassed</th>
+                                <th>Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Pharmacy Locations Summary</div>
+                    <div class="card-subtitle">Combined data across all pharmacy prep systems</div>
+                </div>
+                <div class="location-grid" id="locationGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        let charts = {};
+        let threshold = 5;
+        let allData = [];
+        let selectedFiles = { doseedge: [], pyxis: [], epic: [], bdlogistics: [] };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTabs();
+            initFileInputs();
+            loadDashboard();
+        });
+
+        function initTabs() {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(`${tab.dataset.tab}-tab`).classList.add('active');
+                    if (tab.dataset.tab === 'data') loadDataBrowser();
+                });
+            });
+        }
+
+        function initFileInputs() {
+            ['doseedge', 'pyxis', 'epic', 'bdlogistics'].forEach(system => {
+                document.getElementById(`${system}Input`).addEventListener('change', e => {
+                    const files = Array.from(e.target.files);
+                    selectedFiles[system] = files;
+                    document.getElementById(`${system}File`).textContent = files.map(f => f.name).join(', ');
+                    document.getElementById(`${system}Box`).classList.toggle('has-file', files.length > 0);
+                });
+            });
+        }
+
+        function triggerUpload(system) { document.getElementById(`${system}Input`).click(); }
+
+        function clearUploads() {
+            ['doseedge', 'pyxis', 'epic', 'bdlogistics'].forEach(system => {
+                document.getElementById(`${system}Input`).value = '';
+                document.getElementById(`${system}File`).textContent = '';
+                document.getElementById(`${system}Box`).classList.remove('has-file');
+                selectedFiles[system] = [];
+            });
+        }
+
+        async function uploadAll() {
+            let totalAdded = 0, totalUpdated = 0, hasFiles = false;
+
+            if (selectedFiles.doseedge.length > 0) {
+                hasFiles = true;
+                const formData = new FormData();
+                selectedFiles.doseedge.forEach(f => {
+                    formData.append(f.name.toLowerCase().includes('bypass') ? 'bypassFile' : 'totalDosesFile', f);
+                });
+                formData.append('system', 'DoseEdge');
+                try {
+                    const res = await fetch('/api/upload', { method: 'POST', body: formData });
+                    const data = await res.json();
+                    if (data.success) { totalAdded += data.results.added; totalUpdated += data.results.updated; }
+                } catch (err) { console.error('DoseEdge error:', err); }
+            }
+
+            if (selectedFiles.epic.length > 0) {
+                hasFiles = true;
+                const formData = new FormData();
+                formData.append('epicFile', selectedFiles.epic[0]);
+                try {
+                    const res = await fetch('/api/upload/epic', { method: 'POST', body: formData });
+                    const data = await res.json();
+                    if (data.success) { totalAdded += data.results.added; totalUpdated += data.results.updated; }
+                } catch (err) { console.error('Epic error:', err); }
+            }
+
+            if (selectedFiles.pyxis.length > 0) { hasFiles = true; showToast('Pyxis: Need report format first'); }
+            if (selectedFiles.bdlogistics.length > 0) { hasFiles = true; showToast('BD Logistics: Need report format first'); }
+
+            if (!hasFiles) { showToast('Select files to upload', true); return; }
+            if (totalAdded > 0 || totalUpdated > 0) {
+                showToast(`Success! ${totalAdded} added, ${totalUpdated} updated`);
+                clearUploads();
+                loadDashboard();
+            }
+        }
+
+        async function loadDashboard() {
+            try {
+                const [systems, locations] = await Promise.all([
+                    fetch('/api/systems').then(r => r.json()),
+                    fetch('/api/locations').then(r => r.json())
+                ]);
+
+                // Populate filters
+                ['trendSystem', 'hourlySystem', 'dataSystem'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.innerHTML = '<option value="all">All Systems</option>' +
+                            systems.map(s => `<option value="${s}">${s}</option>`).join('');
+                    }
+                });
+
+                ['trendLocation', 'dataLocation'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.innerHTML = '<option value="all">All Locations</option>' +
+                            locations.map(l => `<option value="${l}">${l}</option>`).join('');
+                    }
+                });
+
+                document.getElementById('dataSystem').onchange = loadDataBrowser;
+                document.getElementById('dataLocation').onchange = loadDataBrowser;
+                document.getElementById('dataDate').onchange = loadDataBrowser;
+
+                await Promise.all([loadStats(), loadSystemCards(), loadTrendData()]);
+            } catch (err) { console.error('Dashboard error:', err); }
+        }
+
+        async function loadStats() {
+            const summary = await fetch('/api/summary').then(r => r.json());
+            document.getElementById('totalDoses').textContent = summary.total_doses.toLocaleString();
+            document.getElementById('daysTracked').textContent = `${summary.total_days} days tracked`;
+            document.getElementById('bypassRate').textContent = summary.overall_bypass_percent + '%';
+            document.getElementById('bypassRate').className = 'stat-value ' + getStatClass(summary.overall_bypass_percent);
+            document.getElementById('bypassCount').textContent = `${summary.total_bypassed.toLocaleString()} bypassed`;
+            document.getElementById('complianceRate').textContent = summary.overall_scanned_percent + '%';
+        }
+
+        async function loadSystemCards() {
+            const systems = await fetch('/api/trends/systems').then(r => r.json());
+
+            // Only show pharmacy prep systems (DoseEdge, Epic, Pyxis ES, BD Logistics)
+            // Filter out any Pyxis Dispensing data (nurse scanning - not relevant to pharmacy compliance)
+            const pharmacySystems = systems.filter(s =>
+                !s.system.toLowerCase().includes('pyxis dispensing')
+            );
+
+            let html = pharmacySystems.map(s => {
+                let cardClass = s.has_data ? 'has-data' : 'no-data';
+                if (s.system === 'DoseEdge') cardClass += ' doseedge';
+                else if (s.system === 'Epic') cardClass += ' epic';
+                return `
+                    <div class="system-card ${cardClass}">
+                        <div class="system-name">${s.system}</div>
+                        <div class="system-rate ${s.has_data ? getStatClass(s.bypass_percent) : ''}">${s.has_data ? s.bypass_percent + '%' : '-'}</div>
+                        <div class="system-doses">${s.has_data ? s.total_doses.toLocaleString() + ' doses' : 'No data'}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('systemCards').innerHTML = html;
+        }
+
+        async function loadTrendData() {
+            const grouping = document.getElementById('trendGrouping').value;
+            const range = document.getElementById('trendRange').value;
+            const system = document.getElementById('trendSystem').value;
+            const location = document.getElementById('trendLocation').value;
+
+            // Update subtitle
+            const subtitles = {
+                hourly: 'Bypass patterns by hour of day',
+                daily: 'Daily bypass rates',
+                weekly: 'Weekly bypass trends',
+                monthly: 'Monthly bypass trends'
+            };
+            document.getElementById('trendSubtitle').textContent = subtitles[grouping];
+
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            if (charts.trend) charts.trend.destroy();
+
+            if (grouping === 'hourly') {
+                // Hourly view - bar chart showing bypasses by hour
+                const params = new URLSearchParams({ system, location });
+                if (range !== 'all') params.append('days', range);
+                const hourly = await fetch(`/api/trends/hourly?${params}`).then(r => r.json());
+
+                if (hourly.length === 0) {
+                    document.getElementById('trendSummary').style.display = 'none';
+                    return;
+                }
+
+                const totalDoses = hourly.reduce((sum, h) => sum + h.total_doses, 0);
+                const totalBypasses = hourly.reduce((sum, h) => sum + h.total_bypasses, 0);
+                const avgRate = totalDoses > 0 ? (totalBypasses * 100 / totalDoses).toFixed(2) : 0;
+                const peakHour = [...hourly].sort((a, b) => b.total_bypasses - a.total_bypasses)[0];
+
+                // Show summary
+                document.getElementById('trendSummary').style.display = 'block';
+                document.getElementById('summaryDoses').textContent = totalDoses.toLocaleString();
+                document.getElementById('summaryBypassed').textContent = totalBypasses.toLocaleString();
+                document.getElementById('summaryRate').textContent = avgRate + '%';
+                document.getElementById('summaryPeak').textContent = peakHour ? `${peakHour.hour_label} (${peakHour.total_bypasses} bypasses)` : '-';
+
+                charts.trend = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: hourly.map(h => h.hour_label),
+                        datasets: [{
+                            label: 'Bypasses',
+                            data: hourly.map(h => h.total_bypasses),
+                            backgroundColor: hourly.map(h => {
+                                const max = Math.max(...hourly.map(x => x.total_bypasses), 1);
+                                return `rgba(214, 48, 49, ${0.3 + (h.total_bypasses / max) * 0.7})`;
+                            }),
+                            borderRadius: 4
+                        }, {
+                            label: 'Total Doses',
+                            data: hourly.map(h => h.total_doses),
+                            backgroundColor: 'rgba(9, 132, 227, 0.3)',
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'top' } },
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            } else {
+                // Daily/Weekly/Monthly view - line chart
+                const days = range === 'all' ? 365 : parseInt(range);
+                const params = new URLSearchParams({ days, system, location, grouping });
+                const trends = await fetch(`/api/trends/daily?${params}`).then(r => r.json());
+
+                if (trends.length === 0) {
+                    document.getElementById('trendSummary').style.display = 'none';
+                    return;
+                }
+
+                const totalDoses = trends.reduce((sum, d) => sum + d.total_doses, 0);
+                const totalBypasses = trends.reduce((sum, d) => sum + d.bypassed_doses, 0);
+                const avgRate = totalDoses > 0 ? (totalBypasses * 100 / totalDoses).toFixed(2) : 0;
+                const peakDay = [...trends].sort((a, b) => b.bypass_percent - a.bypass_percent)[0];
+
+                // Show summary
+                document.getElementById('trendSummary').style.display = 'block';
+                document.getElementById('summaryDoses').textContent = totalDoses.toLocaleString();
+                document.getElementById('summaryBypassed').textContent = totalBypasses.toLocaleString();
+                document.getElementById('summaryRate').textContent = avgRate + '%';
+                document.getElementById('summaryPeak').textContent = peakDay ? `${formatDate(peakDay.date)} (${peakDay.bypass_percent}%)` : '-';
+
+                const values = trends.map(d => d.bypass_percent);
+                charts.trend = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: trends.map(d => grouping === 'daily' ? formatDate(d.date) : d.date),
+                        datasets: [{
+                            label: 'Bypass %',
+                            data: values,
+                            borderColor: '#d63031',
+                            backgroundColor: 'rgba(214, 48, 49, 0.1)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 3
+                        }, {
+                            label: 'Threshold',
+                            data: trends.map(() => threshold),
+                            borderColor: '#fdcb6e',
+                            borderDash: [5, 5],
+                            pointRadius: 0,
+                            fill: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'top' } },
+                        scales: {
+                            y: {
+                                min: 0,
+                                max: Math.max(Math.max(...values) + 1, threshold + 2),
+                                ticks: { callback: v => v.toFixed(1) + '%' }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        async function loadDataBrowser() {
+            const system = document.getElementById('dataSystem').value;
+            const location = document.getElementById('dataLocation').value;
+            const date = document.getElementById('dataDate').value;
+
+            let url = '/api/compliance?';
+            if (system !== 'all') url += `system=${encodeURIComponent(system)}&`;
+            if (location !== 'all') url += `location=${encodeURIComponent(location)}&`;
+            if (date) url += `startDate=${date}&endDate=${date}&`;
+
+            allData = await fetch(url).then(r => r.json());
+
+            // Table
+            const tbody = document.querySelector('#dataTable tbody');
+            tbody.innerHTML = allData.length === 0
+                ? '<tr><td colspan="6" style="text-align:center;padding:40px;color:#888;">No data found</td></tr>'
+                : allData.map(d => `
+                    <tr>
+                        <td>${formatDate(d.date)}</td>
+                        <td>${d.system}</td>
+                        <td>${d.location}</td>
+                        <td>${d.total_doses.toLocaleString()}</td>
+                        <td>${d.bypassed_doses.toLocaleString()}</td>
+                        <td><span class="badge ${getBadgeClass(d.bypass_percent)}">${d.bypass_percent}%</span></td>
+                    </tr>
+                `).join('');
+
+            // Location summary - only pharmacy prep locations (Pyxis dispensing filtered out on server)
+            const pharmacyLocations = {};
+
+            allData.forEach(d => {
+                // Skip any Pyxis Dispensing data that might still be in old data
+                if (d.system === 'Pyxis Dispensing') return;
+
+                if (!pharmacyLocations[d.location]) pharmacyLocations[d.location] = { total: 0, bypassed: 0, systems: new Set() };
+                pharmacyLocations[d.location].total += d.total_doses;
+                pharmacyLocations[d.location].bypassed += d.bypassed_doses;
+                pharmacyLocations[d.location].systems.add(d.system);
+            });
+
+            // Pharmacy locations grid
+            document.getElementById('locationGrid').innerHTML = Object.entries(pharmacyLocations)
+                .sort((a, b) => b[1].total - a[1].total)
+                .map(([loc, data]) => {
+                    const rate = data.total > 0 ? (data.bypassed * 100 / data.total).toFixed(1) : 0;
+                    const systemList = [...data.systems].join(', ');
+                    return `
+                        <div class="location-card">
+                            <div>
+                                <div class="location-name">${loc}</div>
+                                <div style="font-size:10px;color:#888;">${systemList}</div>
+                            </div>
+                            <div class="location-stats">
+                                <span class="badge ${getBadgeClass(rate)}">${rate}%</span>
+                                <span style="color:#888;margin-left:8px;">${data.total.toLocaleString()} doses</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+        }
+
+        function clearDataFilters() {
+            document.getElementById('dataSystem').value = 'all';
+            document.getElementById('dataLocation').value = 'all';
+            document.getElementById('dataDate').value = '';
+            loadDataBrowser();
+        }
+
+        function exportData() { window.location.href = '/api/export'; }
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr + 'T00:00:00');
+            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function getStatClass(percent) {
+            if (percent > threshold) return 'stat-bad';
+            if (percent > threshold / 2) return 'stat-warning';
+            return 'stat-good';
+        }
+
+        function getBadgeClass(percent) {
+            if (percent > threshold) return 'badge-danger';
+            if (percent > threshold / 2) return 'badge-warning';
+            return 'badge-success';
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.createElement('div');
+            toast.className = 'toast' + (isError ? ' error' : '');
+            toast.textContent = message;
+            document.getElementById('toastContainer').appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+    </script>
+</body>
+</html>
